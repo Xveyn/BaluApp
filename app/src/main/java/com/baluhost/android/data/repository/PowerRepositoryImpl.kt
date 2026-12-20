@@ -9,6 +9,7 @@ import com.baluhost.android.data.remote.api.SleepApi
 import com.baluhost.android.domain.model.PowerPermissions
 import com.baluhost.android.domain.repository.PowerRepository
 import com.baluhost.android.util.Result
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import retrofit2.HttpException
 import javax.inject.Inject
@@ -37,6 +38,8 @@ class PowerRepositoryImpl @Inject constructor(
                 is WolResult.Unreachable -> Result.Error(Exception("Fritz!Box nicht erreichbar. VPN aktiv?"))
                 is WolResult.Error -> Result.Error(Exception(result.message))
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Result.Error(Exception("WoL fehlgeschlagen: ${e.message}", e))
         }
@@ -50,6 +53,8 @@ class PowerRepositoryImpl @Inject constructor(
             } else {
                 Result.Error(Exception(response.message))
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: HttpException) {
             Result.Error(Exception("Sleep fehlgeschlagen: ${e.message()}", e))
         } catch (e: Exception) {
@@ -65,6 +70,8 @@ class PowerRepositoryImpl @Inject constructor(
             } else {
                 Result.Error(Exception(response.message))
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: HttpException) {
             Result.Error(Exception("Suspend fehlgeschlagen: ${e.message()}", e))
         } catch (e: Exception) {
@@ -81,6 +88,8 @@ class PowerRepositoryImpl @Inject constructor(
                 canSuspend = dto.canSuspend,
                 canWol = dto.canWol
             ))
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: HttpException) {
             Result.Error(Exception("Berechtigungen konnten nicht geladen werden: ${e.message()}", e))
         } catch (e: Exception) {
@@ -96,6 +105,8 @@ class PowerRepositoryImpl @Inject constructor(
             } else {
                 Result.Error(Exception(response.message))
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: HttpException) {
             Result.Error(Exception("Wake fehlgeschlagen: ${e.message()}", e))
         } catch (e: Exception) {
@@ -125,6 +136,8 @@ class PowerRepositoryImpl @Inject constructor(
                 is WolResult.AuthError -> NasStatusResult.FritzBoxAuthError
                 is WolResult.Unreachable -> NasStatusResult.FritzBoxUnreachable
             }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             NasStatusResult.FritzBoxUnreachable
         }
